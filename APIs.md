@@ -1,9 +1,30 @@
+# Overview
+
 | Method | Path                       | Produces  |
 |--------|----------------------------|-----------|
 |GET     | mep/residences             | JSON      |
 |GET     | mep/subscriptions          | JSON, CSV |
 |GET     | mep/subscriptions/calendar | JSON      |
 |GET     | mep/borrowed               | JSON      |
+
+# URI Syntax
+The base URI for the MEP API is described as follows:
+```
+{scheme}://{host}:{port}/{prefix}/
+```
+The current MEP base URI is the following:
+
+> http://libdhc2.princeton.edu:8080/exist/restxq/
+
+**This URI is subject to change.**
+
+# Media Types
+MEP supports two media types: text/csv and application/json. The latter is 
+returned by default. Supply an Accept header when making a request to specify 
+a particular type. E.g.,
+
+> curl -H'Accept:text/csv' http://libservdhc2.princeton.edu:8080/exist/restxq/mep/subscriptions
+
 
 # Descriptions
 ## mep/residences
